@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Márquez Escobar · Ferretería y Tlapalería en Xalapa</title>
+<title>Márquez Escobar · Ferretería y Tlapalería · Donde vale la pena comprar</title>
 <meta name="description" content="Ferretería y Tlapalería Márquez Escobar. Desde 1974 en Xalapa, Veracruz. Seis sucursales, distribuidores directos de Makita, Urrea, Surtek, Stihl y más.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,9 @@ a{color:inherit;text-decoration:none}
 .progreso{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--rojo);transform-origin:0 50%;transform:scaleX(0);z-index:100}
 
 /* Barra superior */
-.topbar{background:var(--azul-950);color:#C9CFF0;font-size:.85rem;height:var(--top);display:flex;align-items:center}
+.topbar{background:var(--azul-950);color:#C9CFF0;font-size:.85rem;height:var(--top);display:flex;align-items:center;position:sticky;top:0;z-index:51;overflow:hidden;transition:transform .4s var(--ease)}
+body.sin-top .topbar{transform:translateY(-100%)}
+body.sin-top header.nav{top:0}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .topbar a:hover{color:var(--amarillo)}
 .topbar .datos{display:flex;gap:1.5rem;flex-wrap:wrap}
@@ -53,7 +55,7 @@ a{color:inherit;text-decoration:none}
 .redes a:hover{transform:translateY(-2px) scale(1.1)}
 
 /* Encabezado */
-header.nav{position:sticky;top:0;z-index:50;background:var(--amarillo);border-bottom:4px solid var(--azul);height:var(--hdr);transition:box-shadow .3s}
+header.nav{position:sticky;top:var(--top);transition:top .4s var(--ease),box-shadow .3s;z-index:50;background:var(--amarillo);border-bottom:4px solid var(--azul);height:var(--hdr)}
 header.nav.scrolled{box-shadow:0 10px 30px -10px rgba(10,18,64,.45)}
 header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:100%}
 .marca{flex:none}
@@ -73,7 +75,7 @@ nav a:hover::after,nav a.activo::after{transform:scaleX(1)}
 .menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
 
 /* Secciones a pantalla completa */
-.pantalla{min-height:calc(100svh - var(--hdr));width:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(2.5rem,7vh,4.5rem) 0;position:relative;overflow:hidden}
+.pantalla{min-height:calc(100svh - var(--hdr));width:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,5.5vh,4.5rem) 0;position:relative;overflow:hidden}
 
 /* Hero */
 .hero{min-height:calc(100svh - var(--hdr) - var(--top));padding:0;background:var(--azul);color:#fff;isolation:isolate}
@@ -87,6 +89,8 @@ nav a:hover::after,nav a.activo::after{transform:scaleX(1)}
 @keyframes puntos{to{background-position:180px 90px}}
 .hero .wrap.principal{flex:1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;padding:3rem 0}
 .hero .eyebrow{color:var(--amarillo)}
+.hero .slogan{font-size:clamp(.85rem,1.3vw,1.05rem);letter-spacing:.1em}
+.hero{scroll-margin-top:var(--top)}
 .hero h1{font-size:clamp(2.6rem,5.6vw,5rem);margin:1rem 0 1.25rem}
 .hero h1 .linea{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .linea > span{display:inline-block;transform:translateY(110%);animation:subir .9s var(--ease) forwards}
@@ -124,11 +128,9 @@ nav a:hover::after,nav a.activo::after{transform:scaleX(1)}
 .cifra span{font-size:.95rem;color:#C9CFF0}
 
 /* Encabezados de sección */
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(1.4rem,4.5vh,2.8rem);flex-wrap:wrap}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(1.2rem,3.5vh,2.8rem);flex-wrap:wrap}
 .sec-head .eyebrow{color:var(--rojo);display:inline-flex;align-items:center;gap:.6rem}
-.sec-head .eyebrow::before{content:"";height:3px;width:0;background:currentColor;transition:width .8s var(--ease) .3s}
-.sec-head.in .eyebrow::before{width:32px}
-.sec-head h2{font-size:clamp(2rem,min(4vw,6.6vh),3.4rem);color:var(--azul);margin-top:.5rem}
+.sec-head h2{font-size:clamp(2rem,min(4vw,6vh),3.4rem);color:var(--azul);margin-top:.5rem}
 .sec-head p{color:var(--gris);max-width:30rem}
 
 /* Aparición al hacer scroll */
@@ -140,8 +142,9 @@ nav a:hover::after,nav a.activo::after{transform:scaleX(1)}
 html [data-reveal]:not(.listo){transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 
 /* Categorías */
-#productos{background:#fff}
-#productos::before{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;border:70px solid var(--amarillo);opacity:.35;animation:gira 60s linear infinite;border-right-color:transparent}
+#productos{background:#fff;isolation:isolate}
+#productos::after{content:"";position:absolute;inset:0;z-index:-2;background:url(img/banner.webp) center/cover no-repeat;opacity:.16;-webkit-mask-image:linear-gradient(#000 15%,transparent 52%);mask-image:linear-gradient(#000 15%,transparent 52%)}
+#productos::before{content:"";position:absolute;z-index:-1;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;border:70px solid var(--amarillo);opacity:.35;animation:gira 60s linear infinite;border-right-color:transparent}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
 .cat{position:relative;background:var(--fondo);border-radius:var(--radio);padding:clamp(1.2rem,3vh,1.8rem) 1.5rem;border:1px solid var(--linea);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s,background .35s,color .35s;transform-style:preserve-3d;isolation:isolate}
 .cat::before{content:"";position:absolute;inset:0;background:var(--azul);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
@@ -219,7 +222,6 @@ html [data-reveal]:not(.listo){transition:opacity .9s var(--ease),transform .9s 
 
 /* Sucursales */
 #sucursales{background:var(--azul);color:#fff}
-#sucursales::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle at 80% 20%,#000,transparent 60%);mask-image:radial-gradient(circle at 80% 20%,#000,transparent 60%)}
 #sucursales .wrap{position:relative}
 #sucursales .sec-head h2{color:#fff}
 #sucursales .sec-head .eyebrow{color:var(--amarillo)}
@@ -251,6 +253,8 @@ footer{background:var(--azul-950);color:#AEB6E0;min-height:calc(100svh - var(--h
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:2.5rem;padding-bottom:3rem}
 .foot .logo-f{background:var(--amarillo);border-radius:10px;padding:.6rem .8rem;display:inline-block;margin-bottom:1.2rem}
 .foot .logo-f img{height:46px}
+.slogan-f{font-stretch:120%;font-weight:900;text-transform:uppercase;color:var(--amarillo);font-size:1rem;letter-spacing:.03em;margin-bottom:.6rem}
+
 .foot h4{color:#fff;font-stretch:115%;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;margin-bottom:1rem}
 .foot ul{list-style:none;display:grid;gap:.55rem;font-size:.93rem}
 .foot a{transition:color .2s,padding .2s}
@@ -331,7 +335,7 @@ footer{background:var(--azul-950);color:#AEB6E0;min-height:calc(100svh - var(--h
 <div class="topbar">
   <div class="wrap">
     <div class="datos">
-      <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><a href="tel:+522288152779">(228) 815-2779</a>&nbsp;/&nbsp;<a href="tel:+522288153321">815-3321</a></span>
+      <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><a href="tel:+522288152779">(228) 815 2779</a>&nbsp;/&nbsp;<a href="tel:+522288153321">815 3321</a></span>
       <span class="correo"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:ferremarquez.ventas@hotmail.com">ferremarquez.ventas@hotmail.com</a></span>
       <span class="hora">6 sucursales en Xalapa, Ver.</span>
     </div>
@@ -371,7 +375,7 @@ footer{background:var(--azul-950);color:#AEB6E0;min-height:calc(100svh - var(--h
   <div class="franjas" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap principal">
     <div>
-      <span class="eyebrow entra" style="animation-delay:.1s">Ferretería y tlapalería · Xalapa, Ver.</span>
+      <span class="eyebrow entra slogan" style="animation-delay:.1s">Donde vale la pena comprar</span>
       <h1 class="display"><span class="linea"><span>Todo para</span></span><span class="linea"><span>tu obra,</span></span><span class="linea"><span><em>desde 1974.</em></span></span></h1>
       <p class="lead entra" style="animation-delay:.55s">Herramienta, material eléctrico, plomería, cerrajería y tlapalería de las marcas líderes, a buen precio y con el mejor trato en nuestras seis tiendas.</p>
       <div class="ctas entra" style="animation-delay:.75s">
@@ -584,6 +588,7 @@ footer{background:var(--azul-950);color:#AEB6E0;min-height:calc(100svh - var(--h
     <div class="foot" data-reveal>
       <div>
         <span class="logo-f"><img src="img/logo.png" alt="Márquez Escobar"></span>
+        <p class="slogan-f">Donde vale la pena comprar</p>
         <p style="font-size:.93rem;max-width:22rem">Ferretería y tlapalería xalapeña desde 1974. Variedad, buen precio y el mejor trato en seis sucursales.</p>
         <div class="redes">
           <a href="https://www.facebook.com/pages/FERRETERIA-MARQUEZ-ESCOBAR/458434567567201" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2.1A22 22 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.1V8H8v3.2h2.6V22H14V11.2h2.6L17 8z"/></svg></a>
@@ -607,7 +612,7 @@ footer{background:var(--azul-950);color:#AEB6E0;min-height:calc(100svh - var(--h
         <h4>Contacto</h4>
         <ul class="contacto">
           <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><a href="https://wa.me/522281073569" target="_blank" rel="noopener">WhatsApp: 228 1 07 3569</a></li>
-          <li><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><a href="tel:+522288152779">(228) 815-2779</a> / <a href="tel:+522288153321">815-3321</a></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><a href="tel:+522288152779">(228) 815 2779</a> / <a href="tel:+522288153321">815 3321</a></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:ferremarquez.ventas@hotmail.com" style="word-break:break-all">ferremarquez.ventas@hotmail.com</a></li>
         </ul>
       </div>
@@ -667,13 +672,14 @@ footer{background:var(--azul-950);color:#AEB6E0;min-height:calc(100svh - var(--h
   document.querySelectorAll('[data-reveal],[data-line],.cifras [data-count]').forEach(function(el){io.observe(el)});
 
   // Encabezado, barra de progreso y menú activo
-  var hdr=document.querySelector('header.nav'),prog=document.getElementById('progreso');
+  var heroEl=document.getElementById('inicio'),topEl=document.querySelector('.topbar'),hdr=document.querySelector('header.nav'),prog=document.getElementById('progreso');
   var secs=[].slice.call(document.querySelectorAll('section[id],footer[id]'));
   var links=[].slice.call(document.querySelectorAll('#menu a'));
   function onScroll(){
     var y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
     prog.style.transform='scaleX('+(max>0?y/max:0)+')';
     hdr.classList.toggle('scrolled',y>40);
+    document.body.classList.toggle('sin-top',heroEl.getBoundingClientRect().bottom<=hdr.offsetHeight+topEl.offsetHeight+2);
     var act=secs[0].id;secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.4)act=s.id});
     links.forEach(function(l){l.classList.toggle('activo',l.getAttribute('href')==='#'+act)});
   }
